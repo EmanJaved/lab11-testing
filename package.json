@@ -1,0 +1,11 @@
+{
+  "name": "lab11-testing",
+  "version": "1.0.0",
+  "description": "Lab 11 AI-assisted Playwright testing and GitHub Actions CI project",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

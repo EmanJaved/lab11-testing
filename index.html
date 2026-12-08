@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shop Demo - Lab 11</title>
+</head>
+<body>
+  <p data-testid="auth-status">Logged in as: test_user</p>
+  <p>Cart Count: <span data-testid="cart-count">0</span></p>
+
+  <h2>Wireless Mouse</h2>
+  <p>Status: Available</p>
+  <label for="qty">Quantity</label>
+  <input id="qty" type="number" value="1" />
+  <button type="button" id="add-btn">Add to Cart</button>
+  <p role="alert" id="error-msg"></p>
+
+  <h3>Cart</h3>
+  <ul aria-label="Shopping Cart" id="cart-items"></ul>
+
+  <script>
+    const qtyInput = document.getElementById('qty');
+    const addBtn = document.getElementById('add-btn');
+    const cartCount = document.querySelector('[data-testid="cart-count"]');
+    const cartItems = document.getElementById('cart-items');
+    const errorMsg = document.getElementById('error-msg');
+
+    addBtn.addEventListener('click', () => {
+      const qty = Number(qtyInput.value);
+      if (!Number.isInteger(qty) || qty < 1 || qty > 5) {
+        errorMsg.textContent = 'Quantity must be between 1 and 5.';
+        return;
+      }
+      errorMsg.textContent = '';
+      cartCount.textContent = String(Number(cartCount.textContent) + qty);
+      const li = document.createElement('li');
+      li.textContent = `Wireless Mouse (x${qty})`;
+      cartItems.appendChild(li);
+    });
+  </script>
+</body>
+</html>
